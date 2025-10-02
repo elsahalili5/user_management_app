@@ -102,17 +102,19 @@ export function AddUserModal(props: AddUserModalProps) {
       >
         <h2 className="text-2xl font-bold mb-4 text-center">Add New User</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 gap-4">
           <input
             name="name"
             placeholder="Name"
             value={formData.name}
             onChange={handleOnChange}
-            className="border p-2 rounded w-full"
+            className="border p-2 rounded w-full  "
           />
 
           {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+            <p className="text-red-500 text-xs sm:text-sm mt-1">
+              {errors.name}
+            </p>
           )}
 
           <input
@@ -152,8 +154,8 @@ export function AddUserModal(props: AddUserModalProps) {
         </div>
 
         <div>
-          <h3 className="font-semibold text-gray-900">Company</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+          <h3 className="font-semibold text-gray-900 sm:mb-2">Company</h3>
+          <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <input
               name="company.name"
               placeholder="Company Name"
@@ -179,8 +181,8 @@ export function AddUserModal(props: AddUserModalProps) {
         </div>
 
         <div>
-          <h3 className="  text-gray-900 font-semibold">Address</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+          <h3 className=" sm:mb-2 text-gray-900 font-semibold">Address</h3>
+          <div className="grid grid-cols-3 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <input
               name="address.street"
               placeholder="Street"
@@ -226,17 +228,17 @@ export function AddUserModal(props: AddUserModalProps) {
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 mt-4">
+        <div className="flex justify-end gap-2 mt-4 sm:flex-row">
           <button
             type="button"
             onClick={props.onClose}
-            className="px-4 py-2 rounded bg-gray-300  hover:bg-gray-400"
+            className=" sm:w-auto px-4 py-2 rounded bg-gray-300  hover:bg-gray-400"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-2 rounded bg-blue-400 text-white hover:bg-blue-500"
+            className=" px-4 py-2 rounded bg-blue-950 text-white hover:bg-gray-900  cursor-pointer"
           >
             Save
           </button>

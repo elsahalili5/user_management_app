@@ -14,11 +14,11 @@ export function Header() {
     <header className="bg-gray-900 shadow-md">
       <div className="flex items-center justify-between p-4 md:p-6">
         <div className="flex items-center ">
-          <IoPeopleCircle className="w-12 h-12 text-white" />;
+          <IoPeopleCircle className="w-9 h-9 sm:w-12 sm-h-12 text-white" />;
           {/* <IoPeopleCircleOutline className="w-10 h-10 text-gray-200" /> */}
           <h1
             onClick={() => navigate("/users")}
-            className="text-2xl font-bold text-white cursor-pointer hover:text-gray-300"
+            className="text-xl font-bold text-white cursor-pointer hover:text-gray-300 sm:text-2xl"
           >
             UserManage
           </h1>

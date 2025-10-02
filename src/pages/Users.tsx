@@ -40,8 +40,8 @@ export function Users() {
 
   return (
     <div className="min-h-screen bg-gray-200">
-      <div className=" flex justify-between p-6 items-center gap-3">
-        <div className="min-w-[250px] flex-1">
+      <div className=" flex sm:flex-row  justify-between p-6 items-center gap-3">
+        <div className="w-[250px] flex-1">
           <input
             type="text"
             placeholder="Search user.."
@@ -58,8 +58,8 @@ export function Users() {
               className={`w-6 h-6 p-1 rounded cursor-pointer transition 
         ${
           sortOrder === "asc"
-            ? "text-blue-600 bg-blue-300"
-            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+            ? "text-blue-950 bg-gray-400"
+            : "text-gray-800 hover:text-blue-950 hover:bg-gray-200"
         }`}
             />
             <IoArrowDownOutline
@@ -67,8 +67,8 @@ export function Users() {
               className={`w-6 h-6 p-1 rounded cursor-pointer transition 
         ${
           sortOrder === "desc"
-            ? "text-blue-600 bg-blue-100"
-            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+            ? "text-blue-950 bg-gray-400"
+            : "text-gray-800 hover:text-blue-950 hover:bg-gray-200"
         }`}
             />
           </div>
@@ -79,8 +79,8 @@ export function Users() {
               className={`w-6 h-6 p-1 rounded cursor-pointer transition 
         ${
           isGridView
-            ? "text-blue-600 bg-blue-100"
-            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+            ? "text-blue-950 bg-gray-400"
+            : "text-gray-800 hover:text-blue-950 hover:bg-gray-200"
         }`}
             />
             <IoListOutline
@@ -88,8 +88,8 @@ export function Users() {
               className={`w-7 h-7 p-1 rounded cursor-pointer transition 
         ${
           !isGridView
-            ? "text-blue-600 bg-blue-100"
-            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+            ? "text-blue-950 bg-gray-400"
+            : "text-gray-800 hover:text-blue-950 hover:bg-gray-200"
         }`}
             />
           </div>
@@ -99,7 +99,7 @@ export function Users() {
       <div className="m-6">
         <button
           onClick={() => setIsOpen(true)}
-          className="cursor-pointer border rounded-lg  border-gray-900 py-2 px-4 hover:bg-gray-900 hover:text-white"
+          className="cursor-pointer border rounded-lg  border-gray-900 py-1 px-3 hover:bg-gray-900 hover:text-white sm:py-2 sm:px-4"
         >
           Add User
         </button>

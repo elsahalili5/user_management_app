@@ -44,10 +44,10 @@ export function UserDetails() {
 
   return (
     <div className=" min-h-screen   bg-gray-100 p-6 flex justify-center items-start">
-      <div className=" p-8 gap-6 flex flex-col">
-        <h1 className="text-3xl  font-semibold mb-2">{user.name}</h1>
-        <p className="text-gray-700 mb-4">@{user.username}</p>
-        <div className="flex   justify-between gap-20">
+      <div className=" p-8 gap-6 flex flex-col ">
+        <h1 className="text-3xl  font-semibold sm:mb-2">{user.name}</h1>
+        <p className="text-gray-700 sm:mb-4">@{user.username}</p>
+        <div className="flex  flex-col sm:flex-row  justify-between  gap-5 sm:gap-20">
           <div className="bg-white p-6 rounded-lg">
             <h2 className=" font-medium  text-lg text-gray-900">Contact</h2>
             <p className="text-gray-700">{user.email}</p>
