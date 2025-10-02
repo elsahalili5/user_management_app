@@ -1,3 +1,27 @@
+import { IoPeopleOutline } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
+import { IoPeopleCircle } from "react-icons/io5";
+
 export function Home() {
-  return <div className="min-h-screen">Home</div>;
+  const navigate = useNavigate();
+
+  return (
+    <div className=" flex items-center min-h-screen  justify-center bg-gradient-to-r from-gray-900 to-gray-700">
+      <div className="text-center">
+        <div className="flex justify-center mb-4">
+          <IoPeopleCircle className="w-30 h-30 text-white" />
+        </div>
+        <h1 className="text-5xl font-bold text-white mb-2">UserManage</h1>
+        <p className="text-gray-300 mb-6 text-xl">
+          Manage your users effortlessly and keep your system organized
+        </p>
+        <button
+          onClick={() => navigate("/users")}
+          className="  py-2 px-6 cursor-pointer bg-white text-gray-900 font-semibold rounded-lg  hover:bg-gray-200 "
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+  );
 }

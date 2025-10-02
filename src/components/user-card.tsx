@@ -12,7 +12,7 @@ export function UserCard(props: UserCardProps) {
   const [showModal, setShowModal] = useState(false);
   if (!showModal) {
     return (
-      <li key={props.user.id} className="p-6   shadow-md rounded  ">
+      <li key={props.user.id} className="p-6   shadow-md rounded bg-white  ">
         <h2 className="text-xl font-bold text-gray-900 mb-1">
           {props.user.name}
         </h2>

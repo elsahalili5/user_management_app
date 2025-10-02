@@ -4,7 +4,7 @@ import { IoGridOutline, IoListOutline } from "react-icons/io5";
 import { UserCard } from "../components/user-card";
 import type { User } from "../lib/types";
 import { IoArrowUpOutline, IoArrowDownOutline } from "react-icons/io5";
-
+import { AddUserModal } from "../components/add-user-modal";
 export function Users() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -12,7 +12,7 @@ export function Users() {
   const [searchValue, setSearchValue] = useState("");
   const [isGridView, setIsGridView] = useState(true);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc" | null>(null);
-
+  const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
     axios
       .get("https://jsonplaceholder.typicode.com/users")
@@ -31,54 +31,86 @@ export function Users() {
     setUsers((prev) => prev.filter((user) => user.id !== id));
   };
 
-  const sortedUsers = users.sort((a, b) =>
+  const sortedUsers = [...users].sort((a, b) =>
     sortOrder === "asc"
       ? a.name.localeCompare(b.name)
       : b.name.localeCompare(a.name)
   );
 
   return (
-    <div className="min-h-screen">
-      <div className=" flex justify-between  m-6 items-center gap-3">
+    <div className="min-h-screen bg-gray-200">
+      <div className=" flex justify-between p-6 items-center gap-3">
         <div className="min-w-[250px] flex-1">
           <input
             type="text"
             placeholder="Search user.."
-            className=" w-full  focus:outline-none  h-10   pl-3  rounded-lg border border-gray-300 shadow focus:ring-2"
+            className=" w-full  focus:outline-none  h-10  bg-white pl-3  rounded-lg border border-gray-300 shadow focus:ring-2"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
           />
         </div>
+
         <div className="flex gap-6 items-center">
-          <div className="flex items-center ">
+          <div className="flex items-center gap-2">
             <IoArrowUpOutline
               onClick={() => setSortOrder("asc")}
-              className="text-gray-800 w-6 h-6 cursor-pointer"
+              className={`w-6 h-6 p-1 rounded cursor-pointer transition 
+        ${
+          sortOrder === "asc"
+            ? "text-blue-600 bg-blue-300"
+            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+        }`}
             />
             <IoArrowDownOutline
               onClick={() => setSortOrder("desc")}
-              className="text-gray-800 w-6 h-6 cursor-pointer"
+              className={`w-6 h-6 p-1 rounded cursor-pointer transition 
+        ${
+          sortOrder === "desc"
+            ? "text-blue-600 bg-blue-100"
+            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+        }`}
             />
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <IoGridOutline
               onClick={() => setIsGridView(true)}
-              className="text-gray-800 w-6 h-6 cursor-pointer"
+              className={`w-6 h-6 p-1 rounded cursor-pointer transition 
+        ${
+          isGridView
+            ? "text-blue-600 bg-blue-100"
+            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+        }`}
             />
             <IoListOutline
               onClick={() => setIsGridView(false)}
-              className="text-gray-800 w-7 h-7 cursor-pointer"
+              className={`w-7 h-7 p-1 rounded cursor-pointer transition 
+        ${
+          !isGridView
+            ? "text-blue-600 bg-blue-100"
+            : "text-gray-800 hover:text-blue-500 hover:bg-gray-200"
+        }`}
             />
           </div>
         </div>
       </div>
+
       <div className="m-6">
-        <button className="cursor-pointer border rounded-lg  border-gray-900 py-2 px-4 hover:bg-gray-900 hover:text-white">
+        <button
+          onClick={() => setIsOpen(true)}
+          className="cursor-pointer border rounded-lg  border-gray-900 py-2 px-4 hover:bg-gray-900 hover:text-white"
+        >
           Add User
         </button>
       </div>
-
+      {isOpen && (
+        <AddUserModal
+          onClose={() => setIsOpen(false)}
+          onAdd={(user) => {
+            setUsers((prev) => [user, ...prev]);
+          }}
+        />
+      )}
       <ul
         className={`m-5 grid gap-6 ${
           isGridView
