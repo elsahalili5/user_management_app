@@ -3,12 +3,15 @@ import { useEffect, useState } from "react";
 import { IoGridOutline, IoListOutline } from "react-icons/io5";
 import { UserCard } from "../components/user-card";
 import type { User } from "../lib/types";
+import { IoArrowUpOutline, IoArrowDownOutline } from "react-icons/io5";
 
 export function Users() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [searchValue, setSearchValue] = useState("");
   const [isGridView, setIsGridView] = useState(true);
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc" | null>(null);
 
   useEffect(() => {
     axios
@@ -28,6 +31,12 @@ export function Users() {
     setUsers((prev) => prev.filter((user) => user.id !== id));
   };
 
+  const sortedUsers = users.sort((a, b) =>
+    sortOrder === "asc"
+      ? a.name.localeCompare(b.name)
+      : b.name.localeCompare(a.name)
+  );
+
   return (
     <div className="min-h-screen">
       <div className=" flex justify-between  m-6 items-center gap-3">
@@ -36,9 +45,22 @@ export function Users() {
             type="text"
             placeholder="Search user.."
             className=" w-full  focus:outline-none  h-10   pl-3  rounded-lg border border-gray-300 shadow focus:ring-2"
+            value={searchValue}
+            onChange={(event) => setSearchValue(event.target.value)}
           />
         </div>
         <div className="flex gap-6 items-center">
+          <div className="flex items-center ">
+            <IoArrowUpOutline
+              onClick={() => setSortOrder("asc")}
+              className="text-gray-800 w-6 h-6 cursor-pointer"
+            />
+            <IoArrowDownOutline
+              onClick={() => setSortOrder("desc")}
+              className="text-gray-800 w-6 h-6 cursor-pointer"
+            />
+          </div>
+
           <div className="flex items-center gap-1">
             <IoGridOutline
               onClick={() => setIsGridView(true)}
@@ -69,9 +91,16 @@ export function Users() {
         ) : errorMessage ? (
           <h1>{errorMessage}</h1>
         ) : (
-          users.map((user) => (
-            <UserCard key={user.id} user={user} onDelete={handleDelete} />
-          ))
+          (sortedUsers ?? users)
+            .filter(
+              (user) =>
+                user.name.toLowerCase().includes(searchValue.toLowerCase()) ||
+                user.email.toLowerCase().includes(searchValue.toLowerCase()) ||
+                user.username.toLowerCase().includes(searchValue.toLowerCase())
+            )
+            .map((user) => (
+              <UserCard key={user.id} user={user} onDelete={handleDelete} />
+            ))
         )}
       </ul>
     </div>
