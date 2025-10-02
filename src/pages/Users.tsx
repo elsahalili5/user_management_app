@@ -30,12 +30,13 @@ export function Users() {
   const handleDelete = (id: number | string) => {
     setUsers((prev) => prev.filter((user) => user.id !== id));
   };
-
-  const sortedUsers = [...users].sort((a, b) =>
-    sortOrder === "asc"
-      ? a.name.localeCompare(b.name)
-      : b.name.localeCompare(a.name)
-  );
+  const displayedUsers = sortOrder
+    ? [...users].sort((a, b) =>
+        sortOrder === "asc"
+          ? a.name.localeCompare(b.name)
+          : b.name.localeCompare(a.name)
+      )
+    : users;
 
   return (
     <div className="min-h-screen bg-gray-200">
@@ -123,7 +124,7 @@ export function Users() {
         ) : errorMessage ? (
           <h1>{errorMessage}</h1>
         ) : (
-          (sortedUsers ?? users)
+          displayedUsers
             .filter(
               (user) =>
                 user.name.toLowerCase().includes(searchValue.toLowerCase()) ||
