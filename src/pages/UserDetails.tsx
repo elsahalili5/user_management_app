@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
+import { IoArrowBack } from "react-icons/io5";
 export function UserDetails() {
   const [users, setUsers] = useState<any>([]);
   const [loading, setLoading] = useState(true);
@@ -44,10 +44,10 @@ export function UserDetails() {
 
   return (
     <div className=" min-h-screen   bg-gray-100 p-6 flex justify-center items-start">
-      <div className=" p-8 gap-6 flex flex-col ">
-        <h1 className="text-3xl  font-semibold sm:mb-2">{user.name}</h1>
-        <p className="text-gray-700 sm:mb-4">@{user.username}</p>
-        <div className="flex  flex-col sm:flex-row  justify-between  gap-5 sm:gap-20">
+      <div className=" p-8 gap-5 flex flex-col bg-gray-200 rounded-lg ">
+        <h1 className="text-3xl  font-semibold ">{user.name}</h1>
+        <p className="text-gray-700 ">@{user.username}</p>
+        <div className="flex  flex-col sm:flex-row  justify-between  gap-5 sm:gap-10">
           <div className="bg-white p-6 rounded-lg">
             <h2 className=" font-medium  text-lg text-gray-900">Contact</h2>
             <p className="text-gray-700">{user.email}</p>
@@ -81,8 +81,9 @@ export function UserDetails() {
         <div>
           <button
             onClick={() => navigate("/users")}
-            className="  cursor-pointer border rounded-lg  border-gray-900 py-2 px-4"
+            className=" items-center flex gap-1 cursor-pointer border rounded-lg border-gray-900 py-2 px-4 hover:bg-gray-900 hover:text-white"
           >
+            <IoArrowBack className="w-5 h-5" />
             Back
           </button>
         </div>

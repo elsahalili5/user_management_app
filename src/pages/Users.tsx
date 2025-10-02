@@ -5,6 +5,7 @@ import { UserCard } from "../components/user-card";
 import type { User } from "../lib/types";
 import { IoArrowUpOutline, IoArrowDownOutline } from "react-icons/io5";
 import { AddUserModal } from "../components/add-user-modal";
+import { IoAdd } from "react-icons/io5";
 export function Users() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +40,7 @@ export function Users() {
     : users;
 
   return (
-    <div className="min-h-screen bg-gray-200">
+    <div className="min-h-screen bg-gray-200 flex flex-col">
       <div className=" flex sm:flex-row  justify-between p-6 items-center gap-3">
         <div className="w-[250px] flex-1">
           <input
@@ -99,9 +100,9 @@ export function Users() {
       <div className="m-6">
         <button
           onClick={() => setIsOpen(true)}
-          className="cursor-pointer border rounded-lg  border-gray-900 py-1 px-3 hover:bg-gray-900 hover:text-white sm:py-2 sm:px-4"
+          className=" flex items-center  gap-1 cursor-pointer border rounded-lg  border-gray-900 py-1 px-3 hover:bg-gray-900 hover:text-white sm:py-2 sm:px-4"
         >
-          Add User
+          <IoAdd className="h-5 w-5" /> Add User
         </button>
       </div>
       {isOpen && (
@@ -132,7 +133,16 @@ export function Users() {
                 user.username.toLowerCase().includes(searchValue.toLowerCase())
             )
             .map((user) => (
-              <UserCard key={user.id} user={user} onDelete={handleDelete} />
+              <UserCard
+                key={user.id}
+                user={user}
+                onDelete={handleDelete}
+                onUpdate={(updatedUser) => {
+                  setUsers((prev) =>
+                    prev.map((u) => (u.id === updatedUser.id ? updatedUser : u))
+                  );
+                }}
+              />
             ))
         )}
       </ul>

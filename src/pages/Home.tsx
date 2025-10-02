@@ -14,7 +14,7 @@ export function Home() {
         <h1 className="text-2xl font-bold text-white mb-2 sm:text-5xl  ">
           UserManage
         </h1>
-        <p className="text-gray-300 mb-3 sm:mb-6 text-m sm:text-l px-3  py-2 sm:p-6">
+        <p className="text-gray-300 mb-3 sm:mb-6 text-m sm:text-xl px-3  py-2 sm:p-6 ">
           Manage your users effortlessly and keep your system organized
         </p>
         <button
