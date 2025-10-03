@@ -11,7 +11,7 @@ export function Header() {
   const navigate = useNavigate();
 
   return (
-    <header className="bg-gray-900 shadow-md">
+    <header className="bg-gray-900 shadow-md ">
       <div className="flex items-center justify-between p-4 md:p-6">
         <div className="flex items-center ">
           <IoPeopleCircle className="w-9 h-9 sm:w-12 sm-h-12 text-white" />;
@@ -24,13 +24,13 @@ export function Header() {
           </h1>
         </div>
 
-        <nav className="flex gap-6">
+        <nav className="flex gap-6 items-center">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `text-black pb-1 ${
+                `text-black sm:pb-1 ${
                   isActive
                     ? "border-b-2 border-white text-white "
                     : "hover:border-b-2 hover:border-white text-white"

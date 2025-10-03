@@ -1,4 +1,4 @@
-import { IoPeopleOutline } from "react-icons/io5";
+// import { IoPeopleOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { IoPeopleCircle } from "react-icons/io5";
 
@@ -6,7 +6,7 @@ export function Home() {
   const navigate = useNavigate();
 
   return (
-    <div className=" flex items-center min-h-screen  justify-center bg-gradient-to-r from-gray-900 to-gray-700">
+    <div className=" flex items-center  justify-center bg-gradient-to-r from-gray-900 to-gray-700 h-screen  sm:h-[calc(100vh-160px)]">
       <div className="text-center">
         <div className="flex justify-center mb-2 sm:mb-4">
           <IoPeopleCircle className="w-30 h-30 text-white" />

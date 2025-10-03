@@ -2,30 +2,34 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { IoArrowBack } from "react-icons/io5";
+import { userServices } from "../services/user-services";
 export function UserDetails() {
-  const [users, setUsers] = useState<any>([]);
+  const [user, setUser] = useState<any>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const params = useParams();
   const navigate = useNavigate();
   useEffect(() => {
-    axios
-      .get("https://jsonplaceholder.typicode.com/users")
-      .then((response) => {
-        setUsers(response.data);
-      })
-      .catch((error) => {
+    const fetchUser = async () => {
+      try {
+        if (!params.id) return;
+        const data = await userServices.fetchUserById(Number(params.id));
+        setUser(data);
+      } catch (error: any) {
         setErrorMessage(error.message);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
-  }, []);
+      }
+    };
 
-  const user = users.find((u: any) => u.id === Number(params.id));
+    fetchUser();
+  }, [params.id]);
 
   if (loading) {
     return <div>loading..</div>;
+  }
+  if (errorMessage) {
+    return <div>{errorMessage}</div>;
   }
 
   if (!user) {
@@ -43,7 +47,7 @@ export function UserDetails() {
   }
 
   return (
-    <div className=" min-h-screen   bg-gray-100 p-6 flex justify-center items-start">
+    <div className="  bg-gray-100 p-6 flex overflow-scroll justify-center items-start  h-[calc(100vh-160px)]">
       <div className=" p-8 gap-5 flex flex-col bg-gray-200 rounded-lg ">
         <h1 className="text-3xl  font-semibold ">{user.name}</h1>
         <p className="text-gray-700 ">@{user.username}</p>
